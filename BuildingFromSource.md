@@ -1,38 +1,36 @@
 # Getting the Source #
-If you are using a source archive/tarball, just extract the sources and goto [Build Steps](#Build_Steps.md)
+If you are using a release source archive/tarball (you can get the latest source in version control as an archive [here](https://github.com/pstavirs/ostinato/archive/master.zip)), just extract the sources and goto [Build Steps](#build-steps)
 
-If you wish to use the latest code from version control, first ensure that you have a Mercurial client installed (if you don't have one, install a client for your platform from  [Mercurial Downloads](http://mercurial.selenic.com/downloads/)). Then run the following command -
-```
-$ hg clone http://ostinato.googlecode.com/hg/ ostinato
+If you wish to use version control yourself, you will need Git (see [Set Up Git](https://help.github.com/articles/set-up-git/)). Run the following command -
+```shell
+$ git clone https://github.com/pstavirs/ostinato.git
 ```
 
 Once the command completes, the source code will be available in the `ostinato` directory.
 
 After cloning the repository, at any time to retrieve any further updates to the code, run from inside the `ostinato` directory -
+```shell
+$ git pull
 ```
-$ hg pull -u
-```
-
-**NOTE: On the Source tab, there is a "Create a clone" button - you should click on that ONLY if you want to start contributing to Ostinato development yourself; if you just want to use Ostinato and build from source, follow the above procedure**
 
 # Prerequisites #
 Ostinato has the following dependencies -
 
-  * [QT 4.3+](http://qt-project.org/downloads) (but **not** Qt5.x)
-  * [Protocol Buffers 2.3+](http://code.google.com/p/protobuf/downloads/list)
+  * [QT 4.3+](http://download.qt.io/archive/qt/) (but **not** Qt5.x)
+  * [Protocol Buffers 2.3+](https://github.com/google/protobuf)
   * [libpcap](http://www.tcpdump.org/) ([Winpcap](http://www.winpcap.org/devel.htm) for Windows)
-  * [bindconfig](http://code.google.com/p/bindconfig/downloads/list) (for Windows - optional)
+  * [bindconfig](https://github.com/pstavirs/bindconfig/releases) (for Windows - optional)
 
 # Build Steps #
-The following instructions use the command line shell to build Ostinato. If you wish to use the QtCreator IDE see [Using QtCreator](#Using_Qt_Creator.md)
+The following instructions use the command line shell to build Ostinato. If you wish to use the QtCreator IDE see [Using QtCreator](#using-qt-creator)
 
 ## Linux/BSD ##
-Ensure that you have installed all the [Prerequisites](#Prerequisites.md). Pre-built packages for all the pre-requisites can be obtained via your distribution's package manager (remember to use the devel packages); **for protobuf, you need to install two packages - the protobuf devel library and the protobuf compiler (protoc)**
+Ensure that you have installed all the [Prerequisites](#prerequisites). Pre-built packages for all the pre-requisites can be obtained via your distribution's package manager (remember to use the devel packages); **for protobuf, you need to install two packages - the protobuf devel library and the protobuf compiler (protoc)**
 
 Make sure that the protobuf compiler `protoc` is in the path while building Ostinato.
 
 Run the following commands from the top level directory -
-```
+```shell
 $ qmake
 $ make
 $ make install
@@ -50,14 +48,14 @@ You can use the qmake options `-config debug` or `-config release` to force eith
 ## Windows ##
 These instructions assume the MinGW compiler.
 
-Ensure that you have installed all the [Prerequisites](#Prerequisites.md). QT, Winpcap both offer pre-built ready-to-use binary packages. Protocol Buffers is however available as source only - you will need to build it first before you can build Ostinato. Some important points when building protobuf -
+Ensure that you have installed all the [Prerequisites](#prerequisites). QT, Winpcap both offer pre-built ready-to-use binary packages. Protocol Buffers is however available as source only - you will need to build it first before you can build Ostinato. Some important points when building protobuf -
   * Use the [MSYS](http://www.mingw.org/wiki/MSYS) shell; you **can not** use the Windows cmd shell; you **should not** use cygwin
   * Use the same MinGW compiler that was shipped with Qt
 
-Once you have installed all the pre-requisites, set the CPLUS\_INCLUDE\_PATH and LIBRARY\_PATH  environment variables to include the path to the header and library files of all the pre-requisites. Also make sure that the protobuf compiler `protoc.exe` is in your path while building Ostinato.
+Once you have installed all the pre-requisites, set the `CPLUS_INCLUDE_PATH` and `LIBRARY_PATH`  environment variables to include the path to the header and library files of all the pre-requisites. Also make sure that the protobuf compiler `protoc.exe` is in your path while building Ostinato.
 
 Run the following commands from the top level source directory -
-```
+```shell
 $ qmake
 $ make
 $ make install
@@ -65,15 +63,15 @@ $ make install
 
 `make install` will, by default, install the binaries in `<top-level-directory>/bin`. To provide a custom install path, pass `PREFIX=/absolute/path/to/prefix/dir` to qmake. The binaries are installed in `$PREFIX/bin/`.
 
-To enable exclusive control over a port and prevent stray packets being generated by the OS, Ostinato uses the [bindconfig](http://code.google.com/p/bindconfig) application. Download and copy the executable in the same directory as the server (drone.exe)
+To enable exclusive control over a port and prevent stray packets being generated by the OS, Ostinato uses the [bindconfig](https://github.com/pstavirs/bindconfig) application. [Download](https://github.com/pstavirs/bindconfig/releases) and copy the executable in the same directory as the server (`drone.exe`)
 
 ## Mac OS X ##
-Ensure that you have installed all the [Prerequisites](#Prerequisites.md). libpcap is typically available out of the box on Mac OS X. Qt is available via [fink](http://finkproject.org/) or [macports](http://macports.org). protobuf is available on macports but not on fink (at the time of this writing); you may build protobuf from source.
+Ensure that you have installed all the [Prerequisites](#prerequisites). libpcap is typically available out of the box on Mac OS X. Qt is available via [fink](http://finkproject.org/) or [macports](http://macports.org). protobuf is available on macports but not on fink (at the time of this writing); you may build protobuf from source.
 
 Make sure that the protobuf compiler `protoc` is in the path while building Ostinato.
 
 Run the following commands from the top level directory -
-```
+```shell
 $ qmake -spec macx-g++
 $ make
 $ sudo make install
@@ -85,7 +83,7 @@ You can use the qmake options `-config debug` or `-config release` to force eith
 
 # Using Qt Creator #
 
-Ensure that you have installed all the [Prerequisites](#Prerequisites.md). See notes for your platform in [Build Steps](Build_Steps.md) regarding the pre-requisites (ignore the ostinato build instructions there).
+Ensure that you have installed all the [Prerequisites](#prerequisites). See notes for your platform in [Build Steps](#build-steps) regarding the pre-requisites (ignore the ostinato build instructions there).
 
 Once you have installed all the pre-requisites -
 
@@ -103,8 +101,8 @@ To run Ostinato, you need to run both the server and client executables - by def
 _Windows Only_: You will most likely need to configure the include and library paths for WinPcap and ProtoBuf in the project's build environment -
   1. Goto Projects Mode (Ctrl-4) | Build Environment
   1. Add/modify the following environment variables
-    * CPLUS\_INCLUDE\_PATH
-    * LIBRARY\_PATH
+    * `CPLUS_INCLUDE_PATH`
+    * `LIBRARY_PATH`
 
 # Notes #
-If you would like to use Ostinato as a "portable application", create an empty file "ostinato.ini" in the same directory as the Ostinato executable.
+If you would like to use Ostinato as a "portable application", create an empty file `ostinato.ini` in the same directory as the Ostinato executable.
