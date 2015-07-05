@@ -1,38 +1,36 @@
-﻿#summary Release ChangeLog
-
-# Ostinato Change Log #
+﻿# Ostinato Change Log #
 
 ## 2015-06-16 version 0.7.1 ##
-  * Bugfix - GUI crashes on clicking View Capture button ([issue 153](https://code.google.com/p/ostinato/issues/detail?id=153))
+  * Bugfix - GUI crashes on clicking View Capture button ([issue 153](https://github.com/pstavirs/ostinato/issues/153))
 
 ## 2015-06-09 version 0.7 ##
-  * Drone settings to specify include/exclude portlists ([issue 122](https://code.google.com/p/ostinato/issues/detail?id=122))
+  * Drone settings to specify include/exclude portlists ([issue 122](https://github.com/pstavirs/ostinato/issues/122))
   * Ostinato client GUI checks for version updates at startup
-  * 64bit stats support for Linux (if supported by Kernel and Driver) ([issue 70](https://code.google.com/p/ostinato/issues/detail?id=70))
+  * 64bit stats support for Linux (if supported by Kernel and Driver) ([issue 70](https://github.com/pstavirs/ostinato/issues/70))
   * Save streams as a python script from the GUI
-  * Duplicate streams ([issue 23](https://code.google.com/p/ostinato/issues/detail?id=23))
-  * Port Reservation; Show my reserved ports only ([issue 144](https://code.google.com/p/ostinato/issues/detail?id=144))
-  * Restore Default View ([issue 68](https://code.google.com/p/ostinato/issues/detail?id=68))
-  * Variable Fields ([issue 31](https://code.google.com/p/ostinato/issues/detail?id=31), [issue 84](https://code.google.com/p/ostinato/issues/detail?id=84), [issue 110](https://code.google.com/p/ostinato/issues/detail?id=110), [issue 127](https://code.google.com/p/ostinato/issues/detail?id=127))
+  * Duplicate streams ([issue 23](https://github.com/pstavirs/ostinato/issues/23))
+  * Port Reservation; Show my reserved ports only ([issue 144](https://github.com/pstavirs/ostinato/issues/144))
+  * Restore Default View ([issue 68](https://github.com/pstavirs/ostinato/issues/68))
+  * Variable Fields ([issue 31](https://github.com/pstavirs/ostinato/issues/31), [issue 84](https://github.com/pstavirs/ostinato/issues/84), [issue 110](https://github.com/pstavirs/ostinato/issues/110), [issue 127](https://github.com/pstavirs/ostinato/issues/127))
   * Bugfixes (several)
 
 ## 2014-07-07 version 0.6 ##
   * Rearchitected/refactored the protocol builder framework to remove GUI dependency from Drone
   * Added Python bindings for scripting support
-  * Multiple clients can now simultaneously connect to the same Drone instance ([issue 22](https://code.google.com/p/ostinato/issues/detail?id=22))
+  * Multiple clients can now simultaneously connect to the same Drone instance ([issue 22](https://github.com/pstavirs/ostinato/issues/22))
   * Clients now need to check for version compatibility with Drone at startup
   * Bugfixes
-    * [Issue 107](https://code.google.com/p/ostinato/issues/detail?id=107) - IGMPv3/MLDv2 Query missing Group Address Field
+    * [Issue 107](https://github.com/pstavirs/ostinato/issues/107) - IGMPv3/MLDv2 Query missing Group Address Field
     * Start/Stop Transmit/Capture RPCs should return only after the invoked operation is complete
     * Port names in the port stats window are incorrect
 
 ## 2012-08-01 version 0.5.1 ##
   * Link state and improved statistics support for Linux, BSD and Mac OSX
   * Bugfixes
-    * Fixed long inter-packet delay bug in interleaved mode due to which stream transmission could not be stopped  ([Issue 60](https://code.google.com/p/ostinato/issues/detail?id=60), [Issue 72](https://code.google.com/p/ostinato/issues/detail?id=72), [Issue 74](https://code.google.com/p/ostinato/issues/detail?id=74))
-    * Fixed long inter-packet delay on some Win32 platforms ([Issue 66](https://code.google.com/p/ostinato/issues/detail?id=66))
-    * Fixed crash at init when pcap wasn't able to open an interface ([Issue 64](https://code.google.com/p/ostinato/issues/detail?id=64))
-    * Fixed incorrect TCP checksum when it is overridden ([Issue 58](https://code.google.com/p/ostinato/issues/detail?id=58))
+    * Fixed long inter-packet delay bug in interleaved mode due to which stream transmission could not be stopped  ([Issue 60](https://github.com/pstavirs/ostinato/issues/60), [Issue 72](https://github.com/pstavirs/ostinato/issues/72), [Issue 74](https://github.com/pstavirs/ostinato/issues/74))
+    * Fixed long inter-packet delay on some Win32 platforms ([Issue 66](https://github.com/pstavirs/ostinato/issues/66))
+    * Fixed crash at init when pcap wasn't able to open an interface ([Issue 64](https://github.com/pstavirs/ostinato/issues/64))
+    * Fixed incorrect TCP checksum when it is overridden ([Issue 58](https://github.com/pstavirs/ostinato/issues/58))
 
 ## 2011-10-25 version 0.5 ##
   * Improved maximum traffic generation rates (pps); Linux - upto 25x; Windows - upto 60x
