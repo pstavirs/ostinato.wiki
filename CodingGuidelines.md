@@ -1,19 +1,19 @@
-﻿#summary Coding conventions and style guide for the Ostinato project
+﻿# Coding Guidelines #
+_Coding conventions and style guide for the Ostinato project_
 
-# Coding Guidelines #
 Please follow these conventions while contributing code to the project. Existing code may not follow all of the below - when modifying such code, the thumb rule is that you should follow the convention in the surrounding code i.e. **be consistent with surrounding code**.
 
 ## General ##
   * Ostinato is cross-platform. Please ensure that the code compiles and works on all supported platforms. While that may sound like lot of work, in practice it's not. While writing code, make sure you use standard functions and for any platform dependency, use Qt provided APIs. If you are writing platform specific code though, please take the effort to build and run on all (or as many as possible) platforms - you can use VMs
 
-  * Make sure code compiles for the minimal set and minimum versions of the pre-requisites as specified in the BuildingFromSource page. This is especially important when using Qt/Protobuf APIs as newer versions of the libraries may have introduced APIs not available in an older but supported version.
+  * Make sure code compiles for the minimal set and minimum versions of the pre-requisites as specified in the [[Building From Source|BuildingFromSource]] page. This is especially important when using Qt/Protobuf APIs as newer versions of the libraries may have introduced APIs not available in an older but supported version.
 
 ## Line Length/Endings ##
   * Lines exceeding 80-cols should be broken up into multiple lines.
   * Unix-style line-endings i.e. LF, not CR-LF
 
 ## Copyright/Licensing ##
-  * All new files should include the standard copyright/licensing boilerplate at the top. As per project policy, copyright remains with the author, so use your name as the copyright holder. For large scale modifications to existing files - you can optionally choose to add a `"Copyright (C) year yourName"` line to the header
+  * All new files should include the standard copyright/licensing boilerplate at the top. As per project policy, copyright remains with the author, so use your name as the copyright holder. For large scale modifications to existing files - you can optionally choose to add a `Copyright (C) year yourName` line to the header
 
 ## Braces ##
   * Both starting and ending curly braces on its own line
@@ -32,7 +32,7 @@ Please follow these conventions while contributing code to the project. Existing
   * No space befoe comma/semicolon, single space after
   * Single space on both sides of operators except `'*'`, `'/'`
   * No space immediately after a starting paranthesis or before a closing paranthesis
-```
+```c
 // Example
 for (i = 0; i <= 32; i++) 
 {

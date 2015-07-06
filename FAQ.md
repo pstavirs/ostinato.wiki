@@ -1,4 +1,5 @@
-
+# FAQ #
+_Frequently asked questions about Ostinato_
 
 ## Q. When I run ostinato, it does not start drone (the server) automatically ##
 Check the following -
@@ -7,19 +8,16 @@ Check the following -
   * You have WinPcap installed (Windows Only)
 
 ## Q. I don't like running Ostinato/Drone as root. Is there an alternative? ##
-If you are using Linux, and your distro provides the `setcap` utility to set capabilities, you are in luck -
-```
+If you are using Linux, and your distro provides the `setcap` utility to set capabilities, run the following via sudo or as root -
+```shell
 setcap cap_net_raw,cap_net_admin=eip /usr/bin/drone
 ```
 
 You should now be able to run Ostinato/Drone as a normal user
-## Q. After starting Ostinato, the port group status is disconnected (the port group icon is red) ##
-### Q. I cannot connect to the port group ###
+## Q. After starting Ostinato, the port group status is disconnected (the port group icon is red) <br> Q. I cannot connect to the port group ##
 Check if drone is running. If yes, try reconnecting to the port (File | Connect Port Group). If drone is not running, try running drone manually
 
-## Q. I don't see any ports in my port list ##
-### Q. I'm unable to expand the port group ###
-### Q. Port group has no interfaces ###
+## Q. I don't see any ports in my port list <br> Q. I'm unable to expand the port group <br> Q. Port group has no interfaces ##
 Check the following in the order given -
   * Verify that the port group status is "connected" (the port group icon is green)
   * Check that ports are not administratively disabled
@@ -61,4 +59,4 @@ NOTE: Starting version 0.6, Drone is now a pure console app and not a GUI app, s
 
 
 ## <font color='green'>Q. The FAQ doesn't answer my question. What do I do? </font> ##
-Drop a mail to the Ostinato mailing list - ostinato at googlegroups dot com (instead of adding a comment to this wiki page!)
+Drop a mail to the Ostinato mailing list - ostinato at googlegroups dot com
