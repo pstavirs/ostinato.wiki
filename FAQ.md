@@ -39,7 +39,7 @@ If packet size is not of concern, just the bits per second throughput, use the l
 The error indicates there are no packets in the packet buffer - maybe you forgot to start capture?
 
 ## Q. Can I save/restore streams across Ostinato sessions? ##
-Save/Restore streams is supported from version 0.2 onwards. However, the file format is **not final** yet - see [FileFormat Spec](http://code.google.com/p/ostinato/wiki/FileFormat) for more information on backward and forward compatibility.
+Save/Restore streams is supported from version 0.2 onwards. However, the file format is **not final** yet - see [FileFormat Spec](https://github.com/pstavirs/ostinato/blob/master/common/fileformat.proto) for more information on backward and forward compatibility.
 
 ## Q. Can I open/save PCAP (wireshark) files? ##
 PCAP/PDML import/export is supported Ostinato 0.4 onwards

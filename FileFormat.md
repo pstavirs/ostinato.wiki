@@ -1,14 +1,11 @@
-**IMPOTANT NOTE:** Saving/Restoring streams from disk is a <font color='red'>hot out of the oven</font> feature. The file format is <font color='red'>not set in stone yet</font>. The below text is the _plan_ (_intent_, if you will) with respect to backward/forward compatibility - however, things may change!
-<font color='red' size='3'><b>YOU HAVE BEEN WARNED!</b></font>
-
-
 # Version Numbering #
 Ostinato uses a 3-part file format version - _Major.Minor.Revision_
 
 **NOTE**: The _file format version_ is independent of the Ostinato _software version_
 
-| _Major_ | Incremented for radical change |
+|Part     |Description                     |
 |:--------|:-------------------------------|
+| _Major_ | Incremented for radical change |
 | _Minor_ | Incremented for modifications to existing protocols, fields etc. |
 | _Revision_ | Incremented for enhancements such as new protocol additions or new fields for existing protocols |
 
@@ -27,7 +24,7 @@ In other words,
   * Changes in revisions are backward compatible fully and forward compatible with limitations
 
 # File Format Specification #
-Ostinato files are in binary format using [Google Protocol Buffers encoding](http://code.google.com/apis/protocolbuffers/docs/encoding.html).
+Ostinato files are in binary format using [Google Protocol Buffers encoding](https://developers.google.com/protocol-buffers/docs/encoding).
 
 A filename for a Ostinato file does not have a special "extension" such as .ost (although a user may use one if he desires). For identification as an Ostinato file, a fixed size magic field is used.
 
@@ -40,4 +37,4 @@ The magic field is a fixed 12 bytes in size containing -
 
 The checksum field is fixed 5 bytes long; the first byte is a "tag" `0x7d` while the remaining four bytes is the actual checksum. The checksum algorithm used is CRC32C
 
-For further details on the variable sized content, look at [fileformat.proto](http://code.google.com/p/ostinato/source/browse/common/fileformat.proto)
+For further details on the variable sized content, look at [fileformat.proto](https://github.com/pstavirs/ostinato/blob/master/common/fileformat.proto)
