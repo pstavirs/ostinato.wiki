@@ -1,6 +1,6 @@
-﻿#summary Ostinato Release Process
+﻿_Ostinato Release Process_
 
-This document is not useful for users of Ostinato. This is for use by the development team and acts as a formal documentation of the Release Process and a checklist.
+**This document is not useful for users of Ostinato. This is for use by the development team and acts as a formal documentation of the Release Process and a checklist.**
 
 # Release Process #
 Verify top of the tree code base compiles and works on all platforms
@@ -24,7 +24,7 @@ While the code builds, update the changelog
 ## Windows Packaging ##
   1. Unarchive ostinato-src-$(VERSION).tar.gz
   1. Build
-```
+```shell
 cd ostinato-$(VERSION)
 qmake -config release
 make
@@ -39,13 +39,13 @@ make install
 
 ## Python-Ostinato Packaging ##
   1. Create the package (creating tar.gz directly has an issue on the build machine, so do in 2 steps)
-```
+```shell
 cd ostinato-$(VERSION)/binding
 python setup.py sdist --formats=tar
 gzip dist/python-ostinato-$(VERSION).tar
 ```
   1. Test the package
-```
+```shell
 pip install dist/python-ostinato-$(VERSION).tar.gz
 python -m ostinato.example
 ```
@@ -53,7 +53,7 @@ python -m ostinato.example
 ## Linux Packaging ##
   1. Create a branch of package home:pstavirs:ostinato/ostinato - use web
   1. Checkout the branch and replace the old src tarball with new
-```
+```shell
 osc co home:pstavirs:branches:home:pstavirs:ostinato
 osc rm ostinato-src-$(OLD-VERSION).tar.gz
 osc add ostinato-src-$(VERSION).tar.gz
@@ -61,7 +61,7 @@ osc add ostinato-src-$(VERSION).tar.gz
   1. Make other spec file changes - refer last diff on OBS for the same
   1. Remove any patches previously applied (if not needed any more)
   1. Check diffs and commit
-```
+```shell
 osc diff
 osc commit
 ```
@@ -69,29 +69,29 @@ osc commit
 
 ## Mac OS X Packaging ##
   1. Compile protobuf as "intel 32 bit only" (commands below unchecked)
-```
+```shell
 ./configure --disable-dependency-tracking
 make CFLAGS="-arch i386" CPPFLAGS="-arch i386"  LDFLAGS="-arch i386"
 sudo make install
 ```
   1. Compile QT as "intel 32 bit only"
-```
+```shell
 ./configure -arch x86 -cocoa
 make
 sudo make install
 ```
   1. Modify PATH (to bin directory) to use the above Qt e.g.
-```
+```shell
 export PATH=/usr/local/Trolltech/Qt-4.6.3/bin:$PATH
 ```
   1. Download and unarchive the source package
-```
+```shell
 tar zxvf ostinato-src-$(VER).tar.gz
 cd ostinato-$(VER)
 mkdir bin
 ```
   1. use PREFIX as <absolute-path-to-ostinato-$(VER)>/bin in subsequent commands
-```
+```shell
 qmake -spec macx-g++ -config release PREFIX=<path> "CONFIG += ppc x86" "QMAKE_MAC_SDK = /Developer/SDKs/MacOSX10.4u.sdk"
 make && make install
 macdeployqt Ostinato/Ostinato.app -verbose=2
@@ -100,11 +100,10 @@ macdeployqt Ostinato/drone.app -verbose=2 -no-plugins
   1. Copy HOWTO-INSTALL.txt into the $(PREFIX)/Ostinato folder
   1. Create soft link to /Applications in the $(PREFIX)/Ostinato folder
   1. Create dmg
-```
+```shell
 create-dmg --volname Ostinato --icon-size 96 ostinato.dmg <path-given-as-PREFIX>/Ostinato/
 mv ostinato.dmg ostinato-bin-osx-universal-$(VER).dmg
 ```
-
 create-dmg is available from http://www.yoursway.com/free/
 
 ## Upload the release ##
@@ -136,7 +135,7 @@ create-dmg is available from http://www.yoursway.com/free/
 ## Update PAD file ##
   1. Do a hg pull -u on the wiki repository
   1. Go to http://padbuilder.com and import PAD file from URL
-```
+```shell
 http://wiki.ostinato.googlecode.com/hg/html/pad.xml
 ```
   1. Edit/Update PAD file -

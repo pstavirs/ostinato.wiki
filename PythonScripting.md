@@ -1,7 +1,4 @@
-﻿#summary Ostinato Scripting using Python
-#labels Featured
-
-
+_Ostinato Scripting using Python_
 
 Starting from version 0.6, Ostinato provides python bindings to enable scripting support.
 
@@ -16,11 +13,11 @@ $ pip install python-ostinato
 ```
 _If you already have an older version installed (including any rc/beta release), add `--upgrade` to the above command to upgrade._
 
-NOTE: The distribution is called python-ostinato. The package that it provides is called ostinato.
+NOTE: The distribution is called `python-ostinato`. The package that it provides is called `ostinato`.
 
 You can do a quick check if your installation is successful by running the example module included in the distribution. First make sure drone is running and then run the below command -
-```
-$ python -m ostinato.example
+```shell
+python -m ostinato.example
 ```
 
 The example expects the following topology -
@@ -39,7 +36,7 @@ We will go through this example in the next section.
 
 # Tutorial #
 We start with importing the required modules and classes -
-```
+```python
 import os
 import time
 
@@ -49,7 +46,7 @@ from ostinato.protocols.ip4_pb2 import ip4, Ip4
 ```
 
 Setup some variables and create a `DroneProxy` object that will act as a proxy to communicate with drone -
-```
+```python
 host_name = '127.0.0.1'
 tx_port_number = 0
 rx_port_number = 0
@@ -57,7 +54,7 @@ drone = DroneProxy(host_name)
 ```
 
 Before we can instruct drone to do anything, we need to connect to drone. Once connected, we can invoke operations on drone. We query drone for the list of ports and then retrieve configuration for all the ports
-```
+```python
     drone.connect()
 
     port_id_list = drone.getPortIdList()
@@ -71,7 +68,7 @@ Before we can instruct drone to do anything, we need to connect to drone. Once c
 ```
 
 Several of the `DroneProxy`'s methods, including the ones for transmit and capture, take a list of ports to operate on, so we set these up next.
-```
+```python
     tx_port = ost_pb.PortIdList()
     tx_port.port_id.add().id = tx_port_number;
 
@@ -82,7 +79,7 @@ Several of the `DroneProxy`'s methods, including the ones for transmit and captu
 Configuring a stream on a port is a two-step process - add + configure.
 
 First we assign a stream id and then add it -
-```
+```python
     stream_id = ost_pb.StreamIdList()
     stream_id.port_id.CopyFrom(tx_port.port_id[0])
     stream_id.stream_id.add().id = 1
@@ -90,7 +87,7 @@ First we assign a stream id and then add it -
 ```
 
 This just adds a 'default' stream. We then configure the stream using the same stream id as what we assigned earlier -
-```
+```python
     stream_cfg = ost_pb.StreamConfigList()
     stream_cfg.port_id.CopyFrom(tx_port.port_id[0])
     s = stream_cfg.stream.add()
@@ -99,10 +96,10 @@ This just adds a 'default' stream. We then configure the stream using the same s
     s.control.num_packets = 5
 ```
 
-NOTE: By default when you add a stream, it is disabled. You need to set `Stream.core.is_enabled` to True to enable it.
+> NOTE: By default when you add a stream, it is disabled. You need to set `Stream.core.is_enabled` to True to enable it.
 
-After configuring basic stream parameters such as number of packets, we configure the protocols in the stream. Adding a protocol to a stream is a 3-step process. First we add a protocol with protocol.add(), then we specify the specific protocol to use by assigning protocol\_id.id to one of the various `ost_pb.Protocol.kXXXFieldNumber`, and finally we configure that protocol's fields - the protocol's fields are accessed using the `Protocol.Extensions[XXX]` dictionary. After setting up the stream parameters, we call `modifyStream` to configure the default stream installed by `addStream()` with the values given here -
-```
+After configuring basic stream parameters such as number of packets, we configure the protocols in the stream. Adding a protocol to a stream is a 3-step process. First we add a protocol with `protocol.add()`, then we specify the specific protocol to use by assigning `protocol_id.id` to one of the various `ost_pb.Protocol.kXXXFieldNumber`, and finally we configure that protocol's fields - the protocol's fields are accessed using the `Protocol.Extensions[XXX]` dictionary. After setting up the stream parameters, we call `modifyStream` to configure the default stream installed by `addStream()` with the values given here -
+```python
     # setup stream protocols as mac:eth2:ip4:udp:payload
     p = s.protocol.add()
     p.protocol_id.id = ost_pb.Protocol.kMacFieldNumber
@@ -127,13 +124,13 @@ After configuring basic stream parameters such as number of packets, we configur
 ```
 
 Before we start transmitting the stream, we clear the port statistics -
-```
+```python
     drone.clearStats(tx_port)
     drone.clearStats(rx_port)
 ```
 
 Now we can start transmitting the stream that we configured. Since we want to capture the transmitted packets when they appear on the rx port we ensure that we start capture before we start transmit and do the reverse while stopping.
-```
+```python
     drone.startCapture(rx_port)
     drone.startTransmit(tx_port)
 
@@ -145,13 +142,13 @@ Now we can start transmitting the stream that we configured. Since we want to ca
 ```
 
 We verify the transmit and receive by retreiving statistics
-```
+```python
     tx_stats = drone.getStats(tx_port)
     rx_stats = drone.getStats(rx_port)
 ```
 
 We retrieve the captured packets, save it in a temporary pcap file and use tshark to dump them
-```
+```python
     buff = drone.getCaptureBuffer(rx_port.port_id[0])
     drone.saveCaptureBuffer(buff, 'capture.pcap')
     os.system('tshark -r capture.pcap')
@@ -159,55 +156,55 @@ We retrieve the captured packets, save it in a temporary pcap file and use tshar
 ```
 
 Finally, we cleanup by deleting the stream that we configured and disconnect from drone
-```
+```python
     drone.deleteStream(stream_id)
     drone.disconnect()
 ```
 
-Download the full [example.py](http://ostinato.googlecode.com/hg/binding/example.py)
+Download the full [example.py](https://raw.githubusercontent.com/pstavirs/ostinato/master/binding/example.py)
 
 # API Reference #
 
-_"Use the Source, Luke!"_
+> _"Use the Source, Luke!"_
 
 At this time, detailed reference documentation for the DroneProxy class and other protocol classes is a TODO item. Till such time as this becomes available, here are a few pointers to get you started -
 
   * Look at the `*.proto` files in the common directory
-  * The basic API is in [protocol.proto](https://code.google.com/p/ostinato/source/browse/common/protocol.proto)
-  * All the RPCs listed under 'service OstService' in [protocol.proto](https://code.google.com/p/ostinato/source/browse/common/protocol.proto) are available as methods of DroneProxy
-  * In addition, DroneProxy has one convenience method - saveCaptureBuffer(buf, filename); buf is what the getCaptureBuffer() method returns which is saved as a PCAP file with the provided filename
-  * Each protocol (Mac, Ip4, Ip6, Udp etc.) has its own .proto file
-  * You can learn about proto files from the [protobuf documentation](https://developers.google.com/protocol-buffers/docs/overview). At a minimum, you should read
+  * The basic API is in [protocol.proto](https://github.com/pstavirs/ostinato/blob/master/common/protocol.proto)
+  * All the RPCs listed under `service OstService` in [protocol.proto](https://github.com/pstavirs/ostinato/blob/master/common/protocol.proto) are available as methods of `DroneProxy`
+  * In addition, `DroneProxy` has one convenience method - `saveCaptureBuffer(buf, filename)`; `buf` is what the `getCaptureBuffer()` method returns which is saved as a PCAP file with the provided filename
+  * Each protocol (Mac, Ip4, Ip6, Udp etc.) has its own `.proto` file
+  * You can learn about proto files from the [protobuf documentation](https://developers.google.com/protocol-buffers/). At a minimum, you should read
     * [Language Guide](https://developers.google.com/protocol-buffers/docs/proto)
     * [Generated Python Code](https://developers.google.com/protocol-buffers/docs/reference/python-generated)
   * The above documentation talks about generating .py files from the .proto files. The python-ostinato package already contains these generated .py files, so you don't need to worry about that
 
 # FAQ #
-## Q. I configured a stream and called startTransmit(), but no packets are being transmitted. Why? ##
-A. Check that Stream.core.is\_enabled is set to True
+#### Q. I configured a stream and called `startTransmit()`, but no packets are being transmitted. Why? ####
+Check that `Stream.core.is_enabled` is set to `True`
 
-## Q. I configured multiple streams and called startTransmit(), but streams are being transmitted in a random order. Why? ##
-A. In case of multiple streams, streams are ordered by the Stream.core.ordinal field (not by order of streams nor by stream id). Make sure you set the ordinal field in each stream correctly as per the required order.
+#### Q. I configured multiple streams and called `startTransmit()`, but streams are being transmitted in a random order. Why? ####
+In case of multiple streams, streams are ordered by the `Stream.core.ordinal` field (not by order of streams nor by stream id). Make sure you set the ordinal field in each stream correctly as per the required order.
 
-## Q. Ostinato python bindings don't work with Python 3 ##
-A. At this time Ostinato python bindings are compatible with Python 2 only and not with Python 3. The primary blocker for supporting Python 3 is the lack of official support of Python 3 in ProtoBuf. We are aware that there are third-party packages available, but our plan is to wait for Google to provide official support.
+#### Q. Ostinato python bindings don't work with Python 3 ####
+At this time Ostinato python bindings are compatible with Python 2 only and not with Python 3. The primary blocker for supporting Python 3 is the lack of official support of Python 3 in ProtoBuf. We are aware that there are third-party packages available, but our plan is to wait for Google to provide official support.
 
-## Q. How do I find the version of the python bindings I'm using? ##
-A. Use -
-```
+#### Q. How do I find the version of the python bindings I'm using? ####
+Use -
+```python
 import ostinato
 print ostinato.__version__
 print ostinato.__revision__
 ```
 
-## Q. Does the python package include any debugging features? ##
+#### Q. Does the python package include any debugging features? ####
 Yes. Add the following at the start of your script -
-```
+```python
 import logging
 logging.basicConfig(level=logging.DEBUG)
 ```
 
 You can set the logging level for the ostinato module independently from your own script's logging level -
-```
+```python
 ostinato.__log__.setLevel(<level>)
 ```
