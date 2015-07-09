@@ -1,7 +1,6 @@
-
+_How to write a userscript protocol_
 
 # Introduction #
-
 For unimplemented protocols (or implemented protocols not meeting your specific needs) you can write a script to simulate it.
 
 Scripts are written in `QtScript` (which is very similar to `JavaScript` - both based on ECMA Script)
@@ -13,20 +12,22 @@ To define your protocol, you need to define the following properties of the `pro
 
 NOTE: Some of the functions take an `index` param. `index` is incremented by 1 for every packet at runtime - if you would like to vary your protocol size/contents at runtime you can use it, otherwise just ignore it
 
-| **Property** | **Type** | **Required?** | **Default Value** | **Description** |
-|:-------------|:---------|:--------------|:------------------|:----------------|
-| `protocolFrameSize(index)` | Function | Mandatory     | --                | function returning the size of the protocol header in bytes |
-| `protocolFrameValue(index)` | Function | Mandatory     | --                | function returning an array containing the protocol header bytes; the size of the array should be same as what `protocolFrameSize()` returns;  |
-| `name`       | String   | Optional      | "" (Empty String) | String identifying the protocol |
-| `protocolId(type)` | Function | Optional      | 0                 | function returning the protocol id of your protocol - type is one of `ProtocolIdLlc`, `ProtocolIdEth`, `ProtocolIdIp` or `ProtocolIdTcpUdp`; if your protocol immediately follows a LLC/Eth/IP/TCP/UDP Header, they will use the value that you return to fill-in their `ProtocolId` fields, if you don't define this function or don't provide a value, 0 will be used |
-| `protocolFrameCksum(index, type)` | Function | Optional      | Calculated checksum as per the CksumType | function returning the cksum of type for the protocol header; type is one of `CksumIp`, `CksumIpPseudo`, `CksumTcpUdp` |
-| `protocolFrameValueVariable` | Boolean  | Optional      | False             | (_Deprecated since version 0.7_) boolean indicating whether the protocol contents vary at run time with every packet; default value is false - set to true if required |
-| `protocolFrameSizeVariable` | Boolean  | Optional      | False             | boolean indicating whether the protocol header size varies at run time with every packet; default value is false - set to true if required |
-| `protocolFrameVariableCount` | Integer  | Optional      | 1                 | integer specifying the minimum number of frames required to vary its fields/size before the values are repeated again; default value is 1 indicating the protocol does not vary its fields with every packet |
+| Property | Type | Required? | Default Value | Description |
+|:---------|:-----|:----------|:--------------|:------------|
+| `protocolFrameSize(index)` | Function | Mandatory | -- | function returning the size of the protocol header in bytes |
+| `protocolFrameValue(index)` | Function | Mandatory | --  | function returning an array containing the protocol header bytes; the size of the array should be same as what `protocolFrameSize()` returns;  |
+| `name` | String | Optional | "" (Empty String) | String identifying the protocol |
+| `protocolId(type)` | Function | Optional | 0 | function returning the protocol id of your protocol - type is one of `ProtocolIdLlc`, `ProtocolIdEth`, `ProtocolIdIp` or `ProtocolIdTcpUdp`; if your protocol immediately follows a LLC/Eth/IP/TCP/UDP Header, they will use the value that you return to fill-in their `ProtocolId` fields, if you don't define this function or don't provide a value, 0 will be used |
+| `protocolFrameCksum(index, type)` | Function | Optional | Calculated checksum as per the CksumType | function returning the cksum of type for the protocol header; type is one of `CksumIp`, `CksumIpPseudo`, `CksumTcpUdp` |
+| `protocolFrameValueVariable` | Boolean | Optional | False | (_Deprecated since version 0.7_) boolean indicating whether the protocol contents vary at run time with every packet; default value is false - set to true if required |
+| `protocolFrameSizeVariable` | Boolean | Optional | False | boolean indicating whether the protocol header size varies at run time with every packet; default value is false - set to true if required |
+| `protocolFrameVariableCount` | Integer  | Optional | 1 | integer specifying the minimum number of frames required to vary its fields/size before the values are repeated again; default value is 1 indicating the protocol does not vary its fields with every packet |
 
 The `protocol` object provides some predefined functions that you can use in your functions -
+
+| Function | Description |
+|:---------|:------------|
 | `payloadProtocolId(type)` | returns the protocol id of the subsequent protocol - use when your protocol has a "Protocol Id" field that you need to fill-in based on what protocol follows yours |
-|:--------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `protocolFrameOffset(index)` | returns the byte offset within the frame from which your protocol will start                                                                                        |
 | `protocolFramePayloadSize(index)` | returns the cumulative size of all subsequent protocols and the payload - use if your protocol has a "length" or "payloadLength" field that you need to fill-in     |
 | `isProtocolFramePayloadValueVariable` | returns a boolean indicating if the protocols that appear as payload to this protocol have varying fields; if your protocol has some fields dependent on the payload, you can use this function to determine if your protocol may need to vary its fields accordingly |
@@ -49,9 +50,11 @@ CksumTcpUdp
 ```
 
 # Examples #
+Here are some example scripts. You can search in the [mailing list archives](https://groups.google.com/forum/#!forum/ostinato) for more.
+
 ## ICMP ##
 Here`s an example implementing [ICMP](http://en.wikipedia.org/wiki/Internet_Control_Message_Protocol) -
-```
+```js
 protocol.protocolFrameSize = function() { return 8; }
 protocol.protocolFrameValue = function(index)
 {
@@ -86,7 +89,7 @@ protocol.protocolId = function() { return 0x1; }
 
 ## IPv6 ##
 Here`s a slightly more involved example for [IPv6](http://en.wikipedia.org/wiki/IPv6_packet) (a protocol that is not implemented as of this writing)
-```
+```js
 protocol.name = "IPv6"
 
 protocol.protocolFrameSize = function() { return 40; }

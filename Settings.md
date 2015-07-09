@@ -1,28 +1,24 @@
 # Ostinato #
-TODO
+`TODO`
 
 # Drone #
 (_Drone settings are available release 0.7 onwards_)
 
-Drone settings are specified in a .ini file. This file is read only once at startup and never written to by the application (i.e. it is expected to be user created and edited). It is located at one of the below locations (searched in order) -
+Drone settings are specified in a `.ini` file. This file is read only once at startup and never written to by the application (i.e. it is expected to be user created and edited). It is located at one of the below locations (searched in given order) -
 
 On Unix and Mac OS X -
-```
-<path-to-drone-executable>/drone.ini
-$HOME/.config/Ostinato/drone.ini 
-$HOME/.config/Ostinato.ini 
-/etc/xdg/Ostinato/drone.ini 
-/etc/xdg/Ostinato.ini 
-```
+ 1. `<path-to-drone-executable>/drone.ini`
+ 1. `$HOME/.config/Ostinato/drone.ini`
+ 1. `$HOME/.config/Ostinato.ini`
+ 1. `/etc/xdg/Ostinato/drone.ini`
+ 1. `/etc/xdg/Ostinato.ini`
 
 On Windows -
-```
-<path-to-drone-executable>/drone.ini
-%APPDATA%\Ostinato\drone.ini 
-%APPDATA%\Ostinato.ini 
-%COMMON_APPDATA%\Ostinato\Ostinato.ini 
-%COMMON_APPDATA%\Ostinato.ini 
-```
+ 1. `<path-to-drone-executable>/drone.ini`
+ 1. `%APPDATA%\Ostinato\drone.ini`
+ 1. `%APPDATA%\Ostinato.ini`
+ 1. `%COMMON_APPDATA%\Ostinato\Ostinato.ini`
+ 1. `%COMMON_APPDATA%\Ostinato.ini`
 
 The `%APPDATA%` path is usually `C:\Documents and Settings\User Name\Application Data`; the `%COMMON_APPDATA%` path is usually `C:\Documents and Settings\All Users\Application Data`.
 
