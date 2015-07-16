@@ -31,7 +31,7 @@ The agent and controller can also run on the same computer - **this is the defau
 **IMPORTANT**: The GUI agent sends stream configuration information to the controller only when you click the "Apply" button. So if you add/delete/edit streams but forget to click "Apply", your changes won't be reflected when you start the transmit
 
 # Ports List #
-![](http://wiki.ostinato.googlecode.com/hg/images/portsList.png)
+![](images/portsList.png)
 
 The ports list shows all the ports that you can control. Ports are grouped into Port Groups. A Port Group is just a computer or device (local or remote) running the controller component (drone).
 
@@ -99,7 +99,7 @@ To prevent the OS from sending packets on a port that you are using, you can tak
 
 If exclusive control was granted the port's icon in the ports list is decorated with a ringed border as shown below for Port 0 and Port 2 -
 
-![Ringed Border](http://wiki.ostinato.googlecode.com/hg/images/portExcl.png)
+![Ringed Border](images/portExcl.png)
 
 NOTE: This feature is currently available only on Windows and not on other platforms. For Windows, this feature is implemented by using an external command line application - [bindconfig](https://github.com/pstavirs/bindconfig)
 
@@ -110,7 +110,7 @@ To insert a stream between two existing streams, select the bottom stream and th
 
 To name the stream, double-click inside the 'name' cell and type a suitable name. The stream can be enabled or disabled using the checkbox. You can configure the flow of packets across all the streams using the 'Goto' column. By default after sending one stream, Ostinato proceeds to the next. You can alternatively configure it to stop or go back to the first stream.
 
-![Stream List](http://wiki.ostinato.googlecode.com/hg/images/streamsList.png)
+![Stream List](images/streamsList.png)
 
 To configure more details about a stream including protocols, packet lengths, rates etc, see [Stream Configuration](#stream-configuration)
 
@@ -132,11 +132,11 @@ To configure a stream's properties select the stream and goto File | Edit Stream
 
 Whichever method you employ to edit the stream, you will now see the Stream Configuration Dialog Box. This dialog box has five tabbed pages -
 
-![Stream Config Dialog Top Tab Bar](http://wiki.ostinato.googlecode.com/hg/images/scdTabBar.png)
+![Stream Config Dialog Top Tab Bar](images/scdTabBar.png)
 
 ## Protocol Selection ##
 ### Frame Length ###
-![SCD - Frame Length](http://wiki.ostinato.googlecode.com/hg/images/scdFrameLen.png)
+![SCD - Frame Length](images/scdFrameLen.png)
 
 On this page, you can configure the frame length. You can set the frame length to be a fixed value or use any of the other modes viz. incrementing, decrementing or random. For the non-fixed modes, you can configure a minimum and maximum value between which the frame length will vary.
 
@@ -145,7 +145,7 @@ NOTE: For the non-fixed modes, you should configure the stream to send more than
 NOTE: The frame length values specified includes the 4 byte FCS.
 
 ### Protocols (Simple Mode) ###
-![SCD - Protocol Selection (simple)](http://wiki.ostinato.googlecode.com/hg/images/scdProtoSimple.png)
+![SCD - Protocol Selection (simple)](images/scdProtoSimple.png)
 
 For most usual cases, you can configure the protocols in your packet by clicking on the appropriate radio buttons as desired. Only standard combinations of the various protocols are allowed here (e.g. you can't have have TCP after ARP).
 
@@ -156,7 +156,7 @@ If you need a non standard combination, click on [advanced mode](#protocols-adva
 NOTE: Each protocol level group here has a "Other" choice - this is not available for user selection but is used when a non-standard combination is selected using the advanced mode
 
 ### Protocols (Advanced Mode) ###
-![SCD - Protocol Selection (Advanced)](http://wiki.ostinato.googlecode.com/hg/images/scdProtoAdv.png)
+![SCD - Protocol Selection (Advanced)](images/scdProtoAdv.png)
 
 In this mode, you can stack the protocols that you need in any order that you want (unlike simple mode no checks are performed and you can stack TCP following ARP). You can also stack multiple protocols of the same type (e.g. IP over IP)
 
@@ -174,7 +174,7 @@ Use the following toolbar buttons to configure the protocols required and their 
 ## Protocol Data ##
 On this page you can configure the fields for each protocol that you selected in the [Protocol Selection page](#protocol-selection)
 
-![SCD - Protocol Data](http://wiki.ostinato.googlecode.com/hg/images/scdProtoData.png)
+![SCD - Protocol Data](images/scdProtoData.png)
 
 Click on the protocol name button to open up the configuration widget for the particular protocol and fill in values as desired.
 
@@ -183,7 +183,7 @@ NOTE: Currently "Protocol Id" fields for the implemented protocols cannot be mod
 ## Variable Fields ##
 Some protocols allow configuring variable fields on the protocol data page for some fields (e.g. Mac/IP addresses). This page (available starting version 0.7) allows you to vary any field of any protocol, irrespective of whether you can do the same on the protocol data page or not.
 
-![SCD - Variable Fields](http://wiki.ostinato.googlecode.com/hg/images/scdVariableField.png)
+![SCD - Variable Fields](images/scdVariableField.png)
 
 Select the protocol, click the `'+'` button to add a variable field, select the variable field in the list and then specify which protocol field to vary and how. You can specify 'custom' fields also, if required.
 
@@ -210,7 +210,7 @@ Consider the vlan header format (numbers in braces indicate field size in bits) 
 Using a Counter8, the 3-bit priority field (possible values 0 to 7) is at byte offset 2 with a mask of 0xE0 - to vary this field between values 3 and 6, you will have to configure (initial) value as 96 (hex 0x60), count as 4 and step as 32 (hex 0x20).
 
 ## Stream Control ##
-![SCD - Rates](http://wiki.ostinato.googlecode.com/hg/images/scdRates.png)
+![SCD - Rates](images/scdRates.png)
 
 On this page you can configure whether you send packets or bursts.
 
@@ -225,7 +225,7 @@ You can also configure the stream transmission order here. After this stream, yo
 **IMPORTANT**: Ostinato tries its best to send the stream at the rate you have requested - but cannot guarantee it. The rates and accuracy achievable for a port depends on the computer running the controller component (drone). The computer's inherent processing capability and the current load on the computer are big factors that may affect the rates. See the [FAQ "top-speed"](/pstavirs/ostinato/wiki/FAQ#q-what-is-the-maximum-transmit-rate-that-ostinato-supports) question for achieving maximum transmit rate.
 
 ## Packet View ##
-![SCD - Packet View](http://wiki.ostinato.googlecode.com/hg/images/scdPktView.png)
+![SCD - Packet View](images/scdPktView.png)
 
 On this page you can view the packet that you configured in the traditional fashion - tree view and hex dump.
 
@@ -241,7 +241,7 @@ The most important thing about using this window is that **ALL** the toolbar but
 
 A port in the statistics window is deemed to be "selected" only when the **full column** is selected - you can do that by clicking on the "heading row" of the port. See the image below for the right way to select a port -
 
-![StatsWin - Select Port](http://wiki.ostinato.googlecode.com/hg/images/statsWinSelectPort.png)
+![StatsWin - Select Port](images/statsWinSelectPort.png)
 
 ## Actions ##
 | Icon | Action | Description |
