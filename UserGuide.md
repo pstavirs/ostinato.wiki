@@ -1,11 +1,11 @@
-[[_TOC_]]
+_User Guide for Ostinato_
 
 # Quickstart #
 
 _NOTE_: You need admin privileges to run Ostinato
 
   1. At startup note that the main workspace is divided into 3 main sections - the ports list, streams list and statistics window - <br>
-![](http://wiki.ostinato.googlecode.com/hg/images/mainWinSections.png)
+![](images/mainWinSections.png)
   1. You should see a port group entry for "127.0.0.1" in the ports list with a "green" (connected) status
   1. Expand the port group and you should see all the ports on your local system (if you don't see any ports, check [FAQ - Port group has no interfaces](/pstavirs/ostinato/wiki/FAQ#q-i-dont-see-any-ports-in-my-port-list--q-im-unable-to-expand-the-port-group--q-port-group-has-no-interfaces))
   1. Select a port in the ports list
