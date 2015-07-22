@@ -15,12 +15,12 @@ A protocol is broken up into 3 classes
 ## Core Protocol ##
 The core protocol inherits from the [AbstractProtocol](https://github.com/pstavirs/ostinato/blob/master/common/abstractprotocol.h) class. The `AbstractProtocol` class defines the interface for a protocol and also provides sensible default implementation for several methods. The fields of a protocol are defined in [protocol buffers message format](https://developers.google.com/protocol-buffers/docs/proto) in a `.proto` file. The protoc compiler then generates a C++ class from this .proto file. This generated class is encapsulated by the core protocol. The core protocol defines and exports an enum for each field and provides get/set accessor functions for the field data. For each field, different attributes can be requested such as field name, field value, field value as text or field encoded for transmission.
 
-Read the `AbstractProtocol`'s <a href="(http://wiki.ostinato.googlecode.com/hg/html/class_abstract_protocol.html" target="_blank">doxygen documentation</a> for more information.
+Read the `AbstractProtocol`'s <a href="https://pstavirs.github.io/ostinato/doxydocs/class_abstract_protocol.html" target="_blank">doxygen documentation</a> for more information.
 
 ## Protocol Configuration Widget ##
 The configuration widget for the protocol inherits from the [AbstractProtocolConfigForm](https://github.com/pstavirs/ostinato/blob/master/common/abstractprotocolconfig.h) class. The `AbstractProtocolConfigForm` class defines the interface for a protocol widget. A protocol widget provides two key methods - `loadWidget()` which uses the core protocol's `fieldData()` method to retrieve field values to populate the widget and `storeWidget()` which uses the core protocol's `setFieldData()` method to transfer the user configured field values from the widget to the core protocol.
 
-Read the `AbstractProtocolConfigForm`'s <a href="http://wiki.ostinato.googlecode.com/hg/html/class_abstract_protocol_config_form.html" target="_blank">doxygen documentation</a>
+Read the `AbstractProtocolConfigForm`'s <a href="https://pstavirs.github.io/ostinato/doxydocs/class_abstract_protocol_config_form.html" target="_blank">doxygen documentation</a>
 
 ## Pdml Helper Protocol ##
 The pdml protocol's purpose is to decode the protocol fields when importing a PCAP file. Before we look at what the pdml protocol does, a brief note on how Ostinato imports PCAP files.
@@ -74,6 +74,8 @@ Some tips related to PDML handling -
   * Fields which are not available as a display filter will have no 'name' attribute, so will be classified as "unknown". In such cases, check to see if there are other attributes such as 'show', 'showname' etc. that you can use to identify the field. e.g. there is no filter defined for TCP Ack Number - so we use the 'show' attribute to identify it.
   * For fields not supported by Ostinato, use a HexDump protocol to hold the requisite number of bytes. See how PdmlTcpProtocol maps tcp.options into a hexdump
   * Use the pre/post protocol handler methods to populate any protobuf meta-fields.
+
+Read the `PdmlProtocol`'s <a href="https://pstavirs.github.io/ostinato/doxydocs/class_pdml_protocol.html" target="_blank">doxygen documentation</a>
 
 ## Recommendation ##
 It is instructive to read through the implementation of an already supported protocol for all 3 classes. You can choose which supported protocol to read through based on its similarities with the protocol you are implementing (e.g. to implement SCTP you can look at the TCP implementation) or based on the fields of your protocol (e.g. checksum fields or bit fields).
