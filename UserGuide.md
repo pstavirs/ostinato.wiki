@@ -57,7 +57,7 @@ NOTE: If port is administratively disabled, it may not be listed - this is a Pca
 ## Actions ##
 | **Icon** | **Action** | **Description** |
 |:---------|:-----------|:----------------|
-| ![Add(+)](https://github.com/pstavirs/ostinato/blob/master/client/icons/portgroup_add.png) | New Port Group | Adds a new remote computer to the list and connects to it. You need to provide the IPv4 address and optionally the port number - hostnames (and IPv6 addresses) will _not_ work |
+| ![Add(+)](https://github.com/pstavirs/ostinato/blob/master/client/icons/portgroup_add.png) | New Port Group | Adds a new remote computer to the list and connects to it. You can specify a hostname or IP address and optionally the port number |
 | ![Delete(-)](https://github.com/pstavirs/ostinato/blob/master/client/icons/portgroup_delete.png) | Delete Port Group | Deletes a remote computer from the list |
 | ![Connect](https://github.com/pstavirs/ostinato/blob/master/client/icons/portgroup_connect.png) | Connect Port Group | Attempts to reconnect to a disconnected remote computer |
 | ![Disconnect](https://github.com/pstavirs/ostinato/blob/master/client/icons/portgroup_disconnect.png) | Disconnect Port Group | Disconnects from a remote computer. The remote computer is not removed from the list. You can connect to it again |
