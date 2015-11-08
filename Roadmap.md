@@ -7,6 +7,7 @@ If you would like to propose a new feature, please discuss on the mailing list `
 # Planned Releases #
 ## Release 0.8 ##
 Target Date: Dec 2015
+ * Device Emulation (ARP/ND and ping)
 
 ## ~~Release 0.7~~ (DONE) ##
 ~~Target Date: June 2015~~ (Released on June 09, 2015)
