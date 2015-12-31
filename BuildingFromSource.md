@@ -17,7 +17,7 @@ $ git pull
 Ostinato has the following dependencies -
 
   * [QT 4.3+](http://download.qt.io/archive/qt/) (but **not** Qt5.x)
-  * [Protocol Buffers 2.3+](https://github.com/google/protobuf)
+  * [Protocol Buffers 2.3+](https://github.com/google/protobuf) (but **not** 3.x)
   * [libpcap](http://www.tcpdump.org/) ([Winpcap](http://www.winpcap.org/devel.htm) for Windows)
   * [bindconfig](https://github.com/pstavirs/bindconfig/releases) (for Windows - optional)
 
