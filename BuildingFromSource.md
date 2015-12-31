@@ -106,3 +106,11 @@ _Windows Only_: You will most likely need to configure the include and library p
 
 # Notes #
 If you would like to use Ostinato as a "portable application", create an empty file `ostinato.ini` in the same directory as the Ostinato executable.
+
+# Note for Package Maintainers #
+We recommend you create the following packages -
+  * `ostinato` - contains both ostinato and drone binaries
+  * `ostinato-drone` - contains only drone binary
+  * (_optional_) `python-ostinato` - python client bindings
+
+We suggest you keep the same package names as suggested above, unless your distro packaging guidelines recommend otherwise.
