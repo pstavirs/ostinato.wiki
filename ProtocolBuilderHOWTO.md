@@ -7,13 +7,21 @@ If you intend to contribute your changes back to the project (**you should!**), 
 You will need to have some familiarity with [Qt](http://qt.io/) and [Protocol Buffers](https://developers.google.com/protocol-buffers/). Even if you are not familiar with the above, copy-paste from an existing protocol's source code may take you forward quite a bit - but if you get stuck, you will have to go dig into the Qt/ProtoBuf documentation.
 
 # The Protocol Parts #
-A protocol is broken up into 3 classes
+A protocol is broken up into 3 classes -
   * The core protocol
   * The configuration widget for the protocol
   * The pdml to ostinato decoder (for importing PCAP files)
 
+and 1 test file -
+  * Unit test for the protocol
+
 ## Core Protocol ##
 The core protocol inherits from the [AbstractProtocol](https://github.com/pstavirs/ostinato/blob/master/common/abstractprotocol.h) class. The `AbstractProtocol` class defines the interface for a protocol and also provides sensible default implementation for several methods. The fields of a protocol are defined in [protocol buffers message format](https://developers.google.com/protocol-buffers/docs/proto) in a `.proto` file. The protoc compiler then generates a C++ class from this .proto file. This generated class is encapsulated by the core protocol. The core protocol defines and exports an enum for each field and provides get/set accessor functions for the field data. For each field, different attributes can be requested such as field name, field value, field value as text or field encoded for transmission.
+
+The python programming interface for a protocol is generated directly based on the `.proto` file and there is no wrapper around it. What this means is that you need to pay **extra attention** while defining the protobuf definitions with respect to the following -
+  * Bugfixes changing protobuf definitions will break backward compatiblity
+  * Future enhancements of the protocol (_e.g. for previously unimplelmented features of the protocol_)
+  * Ease of use and flexibility of the generated Python API for the protocol
 
 Read the `AbstractProtocol`'s <a href="https://pstavirs.github.io/ostinato/doxydocs/class_abstract_protocol.html" target="_blank">doxygen documentation</a> for more information.
 
@@ -76,6 +84,13 @@ Some tips related to PDML handling -
   * Use the pre/post protocol handler methods to populate any protobuf meta-fields.
 
 Read the `PdmlProtocol`'s <a href="https://pstavirs.github.io/ostinato/doxydocs/class_pdml_protocol.html" target="_blank">doxygen documentation</a>
+
+## Tests ##
+All protocol contributions should be accompanied by a python test file that unit tests the implemented protocol.
+
+The test file should be based on the [py.test](http://pytest.org) framework.
+
+Unfortunately, we don't *yet* have a sample test file since tests were not written when implementing existing protocols due to historical reasons, but going forward this is required.
 
 ## Recommendation ##
 It is instructive to read through the implementation of an already supported protocol for all 3 classes. You can choose which supported protocol to read through based on its similarities with the protocol you are implementing (e.g. to implement SCTP you can look at the TCP implementation) or based on the fields of your protocol (e.g. checksum fields or bit fields).
