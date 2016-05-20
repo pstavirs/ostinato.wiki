@@ -253,3 +253,8 @@ A port in the statistics window is deemed to be "selected" only when the **full 
 | ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/sound_none.png) | Start Capture | Starts packet capture on selected port(s) | 
 | ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/sound_mute.png) | Stop Capture | Stops packet capture on selected port(s) |
 | ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/portstats_filter.png) | Configure View | Select which port(s) to display in which order in the Statistics Window |
+
+# Save and Restore a Session #
+Starting version 0.8, you can save the entire session from the GUI to a file. A session includes all the currently connected port groups, all the ports within each portgroup, all the streams and device groups within each port. However, if one or more ports (in any port group) is reserved, only ports reserved by the current user will be saved. To save a session, goto File | Save Session.
+
+A saved session file can be opened to restore the session. The GUI will add all the port groups saved in the session file, connect to each port group, restore the saved ports and their streams and device groups from the file. This will overwrite any previous configuration on that port. However, if a port is currently reserved by another user, it will not be overwitten with the new configuration from the file. A port not saved in the file will also retain its configuration as before opening the session file. To restore a session, goto File | Open Session.
