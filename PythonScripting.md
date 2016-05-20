@@ -180,6 +180,9 @@ At this time, detailed reference documentation for the DroneProxy class and othe
   * The above documentation talks about generating .py files from the .proto files. The python-ostinato package already contains these generated .py files, so you don't need to worry about that
 
 # FAQ #
+#### Q. Is there an easier way to use the python-ostinato API? ####
+You can [save streams from the GUI as a python script](https://github.com/pstavirs/ostinato/wiki/UserGuide#opening-and-saving-stream-files). Also look at [simple-ostinato](https://github.com/little-dude/simple-ostinato) - a project (with great documentation!) by community member Corentin.
+
 #### Q. I configured a stream and called `startTransmit()`, but no packets are being transmitted. Why? ####
 Check that `Stream.core.is_enabled` is set to `True`
 
