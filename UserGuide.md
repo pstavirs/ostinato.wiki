@@ -236,6 +236,48 @@ On this page you can view the packet that you configured in the traditional fash
 # Average/Aggregate Port Rates #
 The average/aggregate port rate for all the active streams combined is displayed. Changing the average/aggregate port rate will change the rate for all active streams. The delta of the old rate and new rate is distributed amongst all the active streams such that the ratio of rates between the streams remain the same.
 
+# Device Emulation #
+Starting version 0.8, you can emulate multiple devices/hosts with ARP/NDP and ping support. Streams can be configured to resolve their MAC addresses using ARP/NDP if corresponding device(s) are configured.
+
+![Device Mac Resolve](images/deviceMacResolve.png)
+
+Before triggering stream transmit, invoke ARP/NDP resolution using the ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/neighbor_resolve.png) _Resolve Neighbors_ button in the Statistics Window (see [Statistic Window Actions](#actions-1)). The controller will resolve all the Gateway IP addresses and all the destination IP addresses configured in each stream by sending a ARP/NDP request to the DUT. If ARP/NDP is not resolved (or failed), `00:00:00:00:00:00` will be used as the MAC address. You can check if all ARP/NDP are resolved in the [Device Information](#device-information) pane.
+
+In the reverse direction, if the DUT sends ARP/NDP request for any of the emulated device's IP address, the Controller will reply back with a suitable ARP/NDP reply. Similarly, if the DUT sends a ping (IPv4 or IPv6) request, it would reply with a ping reply.
+
+## Device Configuration ##
+
+Instead of configuring each device individually, you configure a device group and specify the number of devices in the group. This makes it easy to configure multiple devices by configuring only a single device group.
+
+To create a device group, first select the appropriate port in the ports list and then goto File | New Device Group (alternatively, click the Devices Tab and use the right-click context menu).
+
+![Device Group List](images/deviceGroupList.png)
+
+To configure a device group's properties such as vlan, IP address etc, double-click the device group (or alternatively use the right-click context menu). You will be presented with the Device Configuration Dialog Box where you can configure the various attributes of the device group.
+
+![Device Configuration Dialog](images/deviceConfig.png)
+
+To delete a device group, select the device group(s) and then goto File | Delete Device Group (alternatively use the right-click context menu)
+
+NOTE: Unlike streams, the order of device groups does not matter.
+
+**IMPORTANT**: The agent sends device group configuration information to the controller only when you click the "Apply" button. So if you add/delete/edit device groups but forget to click "Apply", your changes won't be reflected.
+
+To see how the configured device groups are expanded to multiple devices, see [Device Information](#device-information)
+
+## Device Information ##
+Click on the _Information_ radio button to see a list of expanded device groups with one device per row. This information is fetched from the controller, so make sure you click "Apply" if you don't see any information here.
+
+![Device List](images/deviceList.png)
+
+To view the ARP/NDP cache corresponding to each device, click on the ARP/NDP column corresponding to the device
+
+![Device ARP List](images/deviceArpList.png)
+
+Click on the ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/refresh.png) _Refresh_ button to fetch updated information from the Controller. Note that this just fetches information and does not trigger ARP/NDP resolution.
+
+To trigger ARP/NDP resolution, use the ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/neighbor_resolve.png) _Resolve Neighbors_ button in the Statistics Window (see [Statistic Window Actions](#actions-1))
+
 # Statistics Window #
 The most important thing about using this window is that **ALL** the toolbar buttons (except `Clear All Stats`) operate on the port(s) selected in the statistics window itself (not the port selected in the ports list). If no ports are selected, no operation will be performed.
 
@@ -252,6 +294,9 @@ A port in the statistics window is deemed to be "selected" only when the **full 
 | ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/portstats_clear_all.png) | Clear All Stats | Clears statistics on all displayed ports (_ver 0.6 and earlier_: all ports - displayed and hidden)
 | ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/sound_none.png) | Start Capture | Starts packet capture on selected port(s) | 
 | ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/sound_mute.png) | Stop Capture | Stops packet capture on selected port(s) |
+| ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/magnifier.png) | View Capture | View captured packets on selected port(s) |
+| ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/neighbor_resolve.png) | Resolve Neighbors | Resolve Device Neighbors on selected port(s) |
+| ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/neighbor_clear.png) | Clear Neighbors | Clear Device Neighbors on selected port(s) |
 | ![](https://github.com/pstavirs/ostinato/blob/master/client/icons/portstats_filter.png) | Configure View | Select which port(s) to display in which order in the Statistics Window |
 
 # Save and Restore a Session #
